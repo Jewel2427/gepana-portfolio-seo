@@ -1,0 +1,19 @@
+# Secrets: never upload environment files
+.env
+.env.*
+!.env.example
+
+# Only the web-sized assets and the resume PDF belong in the repository.
+# Full-size originals (photos, source designs, videos, documents) stay on this computer.
+/assets/*
+!/assets/optimized
+!/assets/Resume
+assets/Portfolio/Website Management/*/Walkthrough.mp4
+
+# Search Console verification file from the previous owner of this template
+google7c40970ad0bf8f4b.html
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

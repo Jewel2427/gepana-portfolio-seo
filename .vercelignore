@@ -1,0 +1,7 @@
+# Keep these out of the Vercel deployment entirely.
+# The site only uses the web-sized copies in assets/optimized plus the resume PDF,
+# so the full-size originals (photos, designs, case study PDFs, videos, the job
+# application letter) stay private.
+/assets/*
+!/assets/optimized
+!/assets/Resume
