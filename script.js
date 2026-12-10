@@ -526,3 +526,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// Light / dark switch (the choice is remembered on this device; the site opens dark by default)
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (!toggle) return;
+
+  const applyTheme = (light) => {
+    if (light) root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#F5F8FF" : "#050B1E");
+    toggle.setAttribute("aria-label", light ? "Switch to dark version" : "Switch to light version");
+  };
+
+  applyTheme(root.getAttribute("data-theme") === "light");
+  toggle.addEventListener("click", () => {
+    const light = root.getAttribute("data-theme") !== "light";
+    applyTheme(light);
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+  });
+})();
