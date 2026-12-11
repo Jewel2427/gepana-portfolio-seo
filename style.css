@@ -780,3 +780,15 @@ a.contact-row:hover { border-color: var(--bright); }
   .portrait { width: 340px; height: 340px; }
   .hero-visual { min-height: 460px; }
 }
+
+/* Home hero without the portrait (the photo lives in the sidebar) */
+.hero-solo { min-height: min(78vh, 680px); display: flex; align-items: center; }
+.hero-solo .hero-inner { width: 100%; grid-template-columns: 1fr; }
+.hero-solo .hero-copy { max-width: 760px; }
+.hero-solo .hero-lead { max-width: 600px; }
+@media (min-width: 1021px) {
+  .hero-solo .hero-title { font-size: clamp(56px, calc((100vw - 248px) * .095), 110px); }
+}
+@media (max-width: 1020px) {
+  .hero-solo { min-height: 0; }
+}
