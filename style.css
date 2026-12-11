@@ -792,3 +792,20 @@ a.contact-row:hover { border-color: var(--bright); }
 @media (max-width: 1020px) {
   .hero-solo { min-height: 0; }
 }
+
+/* TOP NAVIGATION BAR on laptops and desktops, next to the sidebar */
+@media (min-width: 1021px) {
+  html { scroll-padding-top: 84px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 14px 32px;
+    background: rgba(5, 11, 30, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-btn { display: none; }
+  [data-theme="light"] .topbar { background: rgba(245, 248, 255, 0.85); }
+}
+@media (max-width: 1020px) {
+  .top-nav, .topbar .nav-cta { display: none; }
+}
