@@ -962,4 +962,4 @@ a.contact-row:hover { border-color: var(--bright); }
 [data-theme="light"] .side-cta, [data-theme="light"] .side-cta:hover { background: var(--grad); color: #FFFFFF; border-color: transparent; }
 
 /* Bigger Let's Talk text in the sidebar */
-.side-cta { font-size: 16px; padding: 12px 18px; letter-spacing: .01em; }
+.side-cta { font-size: 16px; line-height: 1.25; padding: 10px 18px; letter-spacing: .01em; }
