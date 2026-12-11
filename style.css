@@ -875,3 +875,12 @@ a.contact-row:hover { border-color: var(--bright); }
   .topbar-left .brand { order: 1; margin-right: 0; }
   .collapse-btn { order: 2; margin: 0; }
 }
+
+/* Sidebar button lives in the sidebar, next to the MENU label */
+.side-menu-head { display: flex; align-items: center; gap: 10px; margin: 2px 0 4px; padding-left: 4px; }
+.side-menu-head .side-label { margin: 0; padding: 0; }
+@media (min-width: 1021px) {
+  .side-menu-head .collapse-btn { width: 34px; height: 34px; margin: 0; flex: none; }
+  .side-collapsed .side-menu-head { justify-content: center; width: 100%; padding-left: 0; margin-bottom: 6px; }
+  .side-photo { width: 124px; height: 124px; }
+}
