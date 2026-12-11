@@ -869,3 +869,10 @@ a.contact-row:hover { border-color: var(--bright); }
   .side-label { margin-top: 0; }
   .side-links a { padding: 7px 14px; }
 }
+
+/* Logo first; the sidebar button sits after it, at the sidebar's edge */
+@media (min-width: 1021px) {
+  .topbar-left { justify-content: space-between; }
+  .topbar-left .brand { order: 1; margin-right: 0; }
+  .collapse-btn { order: 2; margin: 0; }
+}
