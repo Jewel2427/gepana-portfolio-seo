@@ -27,21 +27,25 @@
     (function () {
       try {
         if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+        if (localStorage.getItem("sidebar") === "collapsed") document.documentElement.classList.add("side-collapsed");
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Great+Vibes&family=Oswald:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261211f" />
+  <link rel="stylesheet" href="style.css?v=20261211g" />
 </head>
 <body class="about">
   <!-- Top navigation bar (on phones and tablets it also opens the sidebar) -->
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Jewel Mae Grace V. Gepana, home">
-      <span class="brand-mark">JG</span>
-      <span class="brand-name">Jewel Gepana</span>
-    </a>
+    <div class="topbar-left">
+      <button class="collapse-btn" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15.5 10l-2 2 2 2"/></svg></button>
+      <a class="brand" href="index.html" aria-label="Jewel Mae Grace V. Gepana, home">
+        <span class="brand-mark">JG</span>
+        <span class="brand-name">Jewel Gepana</span>
+      </a>
+    </div>
     <nav class="top-nav" aria-label="Main">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -247,6 +251,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261211f"></script>
+  <script src="script.js?v=20261211g"></script>
 </body>
 </html>

@@ -809,3 +809,46 @@ a.contact-row:hover { border-color: var(--bright); }
 @media (max-width: 1020px) {
   .top-nav, .topbar .nav-cta { display: none; }
 }
+/* RETRACTABLE SIDEBAR: on laptops and desktops it folds down to an icon rail (choice is remembered) */
+.collapse-btn { display: none; }
+@media (min-width: 1021px) {
+  .collapse-btn {
+    display: grid; place-items: center; width: 38px; height: 38px; margin-right: -6px; border-radius: 10px;
+    background: transparent; border: 1px solid var(--line-strong); color: var(--muted); cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .collapse-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .collapse-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+  .topbar .brand { margin-right: auto; }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+
+  body { transition: padding-left .25s ease; }
+  .sidebar { transition: width .25s ease, padding .25s ease; }
+  .side-collapsed body { padding-left: 76px; }
+  .side-collapsed .collapse-btn svg { transform: scaleX(-1); }
+  .side-collapsed .sidebar { width: 76px; padding: 18px 10px; align-items: center; }
+  .side-collapsed .side-brand { margin-bottom: 10px; }
+  .side-collapsed .side-brand::before,
+  .side-collapsed .side-sign,
+  .side-collapsed .side-brand small,
+  .side-collapsed .side-label,
+  .side-collapsed .side-links span,
+  .side-collapsed .side-theme span,
+  .side-collapsed .side-cta,
+  .side-collapsed .side-foot .open-dot { display: none; }
+  .side-collapsed .side-photo { width: 52px; height: 52px; padding: 3px; }
+  .side-collapsed .sidebar nav, .side-collapsed .side-foot { width: 100%; }
+  .side-collapsed .side-links a { justify-content: center; padding: 11px 0; }
+  .side-collapsed .side-links a.active { box-shadow: none; }
+  .side-collapsed .side-theme { justify-content: center; padding: 10px 0; }
+  .side-collapsed .side-social { flex-direction: column; align-items: center; }
+}
+@media (min-width: 1021px) {
+  .side-collapsed .side-photo img { object-position: 50% 20%; }
+  .side-collapsed .hero-title { font-size: clamp(46px, calc((100vw - 76px) * .08), 96px); }
+  .side-collapsed .hero-solo .hero-title { font-size: clamp(56px, calc((100vw - 76px) * .095), 116px); }
+}
+@media (min-width: 1021px) {
+  html.side-collapsed .side-theme span.tt-dark,
+  html.side-collapsed .side-theme span.tt-light { display: none; }
+}
