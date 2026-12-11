@@ -884,3 +884,18 @@ a.contact-row:hover { border-color: var(--bright); }
   .side-collapsed .side-menu-head { justify-content: center; width: 100%; padding-left: 0; margin-bottom: 6px; }
   .side-photo { width: 124px; height: 124px; }
 }
+
+/* SIDEBAR ON THE RIGHT */
+.sidebar { left: auto; right: 0; border-right: none; border-left: 1px solid var(--line); }
+@media (min-width: 1021px) {
+  body { padding-left: 0; padding-right: 248px; transition: padding-right .25s ease; }
+  .side-collapsed body { padding-left: 0; padding-right: 76px; }
+  .topbar-left { width: auto; }
+}
+@media (max-width: 1020px) {
+  .sidebar { transform: translateX(100%); }
+  .side-open .sidebar { transform: none; }
+}
+.side-links a.active { box-shadow: inset -3px 0 0 var(--bright); }
+[data-theme="light"] .side-links a.active { box-shadow: inset -3px 0 0 #2563EB; }
+@media (min-width: 1021px) { .side-collapsed .side-links a.active { box-shadow: none; } }
