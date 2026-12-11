@@ -530,21 +530,36 @@ document.addEventListener("DOMContentLoaded", () => {
 // Light / dark switch (the choice is remembered on this device; the site opens dark by default)
 (() => {
   const root = document.documentElement;
-  const toggle = document.querySelector(".theme-toggle");
+  const toggles = document.querySelectorAll(".theme-toggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (!toggle) return;
+  if (!toggles.length) return;
 
   const applyTheme = (light) => {
     if (light) root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
     if (themeMeta) themeMeta.setAttribute("content", light ? "#F5F8FF" : "#050B1E");
-    toggle.setAttribute("aria-label", light ? "Switch to dark version" : "Switch to light version");
+    toggles.forEach((t) => t.setAttribute("aria-label", light ? "Switch to dark version" : "Switch to light version"));
   };
 
   applyTheme(root.getAttribute("data-theme") === "light");
-  toggle.addEventListener("click", () => {
+  toggles.forEach((t) => t.addEventListener("click", () => {
     const light = root.getAttribute("data-theme") !== "light";
     applyTheme(light);
     try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
-  });
+  }));
+})();
+
+// Sidebar opens as a drawer on phones and tablets
+(() => {
+  const menuBtn = document.querySelector(".menu-btn");
+  const scrim = document.querySelector(".side-scrim");
+  if (!menuBtn) return;
+  const setMenu = (open) => {
+    document.body.classList.toggle("side-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("side-open")));
+  if (scrim) scrim.addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 })();
