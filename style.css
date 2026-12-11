@@ -929,3 +929,11 @@ a.contact-row:hover { border-color: var(--bright); }
   [data-theme="light"] .float-social a { background: rgba(255, 255, 255, 0.45); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
   [data-theme="light"] .float-social a:hover { background: rgba(255, 255, 255, 0.75); }
 }
+
+/* Even more transparent contact bubbles */
+@media (min-width: 1021px) {
+  .float-social a { background: rgba(10, 18, 40, 0.15); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: none; border-color: rgba(147, 197, 253, 0.28); }
+  .float-social a:hover { background: rgba(10, 18, 40, 0.45); }
+  [data-theme="light"] .float-social a { background: rgba(255, 255, 255, 0.18); box-shadow: none; border-color: rgba(37, 99, 235, 0.25); }
+  [data-theme="light"] .float-social a:hover { background: rgba(255, 255, 255, 0.6); }
+}
