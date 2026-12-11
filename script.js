@@ -573,8 +573,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const sync = () => {
     const collapsed = root.classList.contains("side-collapsed");
     btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-    btn.setAttribute("title", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    btn.setAttribute("aria-label", "Menu");
+    btn.setAttribute("title", "Menu");
   };
   sync();
   btn.addEventListener("click", () => {
