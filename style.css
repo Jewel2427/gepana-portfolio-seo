@@ -1009,3 +1009,9 @@ a.contact-row:hover { border-color: var(--bright); }
   .about-hero::before { display: none; }
   .about-hero .page-hero-copy { padding: 24px 22px 28px; }
 }
+/* About name headline: GEPANA in clear white, JEWEL MAE GRACE in the gradient */
+.about-name .about-last { color: #FFFFFF; }
+.about-hero .page-copy-wide, .about-hero .page-hero-copy { max-width: 700px; }
+.about-name { font-size: clamp(34px, 5vw, 66px); }
+@media (min-width: 601px) { .about-name .grad { white-space: nowrap; } }
+@media (max-width: 600px) { .about-name { font-size: 7.6vw; } .about-name .grad { white-space: nowrap; } }
