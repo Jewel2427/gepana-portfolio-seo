@@ -899,3 +899,11 @@ a.contact-row:hover { border-color: var(--bright); }
 .side-links a.active { box-shadow: inset -3px 0 0 var(--bright); }
 [data-theme="light"] .side-links a.active { box-shadow: inset -3px 0 0 #2563EB; }
 @media (min-width: 1021px) { .side-collapsed .side-links a.active { box-shadow: none; } }
+
+/* Small profile photo in the top bar, just before the menu button */
+.top-avatar {
+  display: block; width: 38px; height: 38px; flex: none; border-radius: 50%; padding: 2px;
+  border: 1.5px solid var(--bright); box-shadow: 0 0 14px rgba(96, 165, 250, 0.45);
+}
+.top-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+@media (max-width: 1020px) { .top-avatar { width: 34px; height: 34px; } }
