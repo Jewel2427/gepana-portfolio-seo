@@ -825,7 +825,6 @@ a.contact-row:hover { border-color: var(--bright); }
   body { transition: padding-left .25s ease; }
   .sidebar { transition: width .25s ease, padding .25s ease; }
   .side-collapsed body { padding-left: 76px; }
-  .side-collapsed .collapse-btn svg { transform: scaleX(-1); }
   .side-collapsed .sidebar { width: 76px; padding: 18px 10px; align-items: center; }
   .side-collapsed .side-brand { margin-bottom: 10px; }
   .side-collapsed .side-brand::before,
