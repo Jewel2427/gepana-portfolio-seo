@@ -822,34 +822,13 @@ a.contact-row:hover { border-color: var(--bright); }
   .topbar .brand { margin-right: auto; }
   .topbar-left { display: flex; align-items: center; gap: 16px; }
 
-  body { transition: padding-left .25s ease; }
-  .sidebar { transition: width .25s ease, padding .25s ease; }
-  .side-collapsed body { padding-left: 76px; }
-  .side-collapsed .sidebar { width: 76px; padding: 18px 10px; align-items: center; }
-  .side-collapsed .side-brand { margin-bottom: 10px; }
-  .side-collapsed .side-brand::before,
-  .side-collapsed .side-sign,
-  .side-collapsed .side-brand small,
-  .side-collapsed .side-label,
-  .side-collapsed .side-links span,
-  .side-collapsed .side-theme span,
-  .side-collapsed .side-cta,
-  .side-collapsed .side-foot .open-dot { display: none; }
-  .side-collapsed .side-photo { width: 52px; height: 52px; padding: 3px; }
-  .side-collapsed .sidebar nav, .side-collapsed .side-foot { width: 100%; }
-  .side-collapsed .side-links a { justify-content: center; padding: 11px 0; }
-  .side-collapsed .side-links a.active { box-shadow: none; }
-  .side-collapsed .side-theme { justify-content: center; padding: 10px 0; }
-  .side-collapsed .side-social { flex-direction: column; align-items: center; }
 }
 @media (min-width: 1021px) {
   .side-collapsed .side-photo img { object-position: 50% 20%; }
-  .side-collapsed .hero-title { font-size: clamp(46px, calc((100vw - 76px) * .08), 96px); }
-  .side-collapsed .hero-solo .hero-title { font-size: clamp(56px, calc((100vw - 76px) * .095), 116px); }
+  .side-collapsed .hero-title { font-size: clamp(46px, calc(100vw * .08), 96px); }
+  .side-collapsed .hero-solo .hero-title { font-size: clamp(56px, calc(100vw * .095), 116px); }
 }
 @media (min-width: 1021px) {
-  html.side-collapsed .side-theme span.tt-dark,
-  html.side-collapsed .side-theme span.tt-light { display: none; }
 }
 
 /* TOP BAR LEADS: on laptops and desktops it runs the full width across the top, and the sidebar sits below it */
@@ -910,5 +889,35 @@ a.contact-row:hover { border-color: var(--bright); }
 
 /* Bigger sidebar photo when the sidebar is open */
 @media (min-width: 1021px) {
-  html:not(.side-collapsed) .side-photo { width: 190px; height: 190px; padding: 9px; }
+  .side-photo { width: 190px; height: 190px; padding: 9px; }
+}
+
+/* FOLDED = HIDDEN: on laptops and desktops the ☰ slides the sidebar fully off screen,
+   leaving only the contact icons floating as bubbles at the bottom right */
+.float-social { display: none; }
+@media (min-width: 1021px) {
+  body { transition: padding-right .3s ease; }
+  .sidebar { transition: transform .3s ease, visibility .3s; }
+  .side-collapsed body { padding-right: 0; }
+  .side-collapsed .sidebar { transform: translateX(100%); visibility: hidden; }
+
+  .float-social {
+    display: flex; flex-direction: column; gap: 12px;
+    position: fixed; right: 24px; bottom: 24px; z-index: 44;
+    opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+  }
+  .side-collapsed .float-social { opacity: 1; visibility: visible; transform: none; transition-delay: .12s; }
+  .float-social a {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(10, 18, 40, 0.88); border: 1px solid var(--line-strong); color: var(--muted);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 16px rgba(96, 165, 250, 0.28);
+    transition: color .2s, transform .2s, box-shadow .2s;
+  }
+  .float-social a:hover { color: var(--text); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 22px rgba(96, 165, 250, 0.28); }
+  .float-social svg, .float-social .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+}
+@media (min-width: 1021px) {
+  [data-theme="light"] .float-social a { background: rgba(255, 255, 255, 0.92); color: #1D4ED8; border-color: rgba(37, 99, 235, 0.25); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14); }
 }
