@@ -967,3 +967,45 @@ a.contact-row:hover { border-color: var(--bright); }
 /* Let's Talk glows only when hovered or focused */
 .side-cta { animation: none; box-shadow: none; transition: transform .2s ease, box-shadow .25s ease; }
 .side-cta:hover, .side-cta:focus-visible { box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.6), 0 0 22px rgba(96, 165, 250, 0.5), 0 0 40px rgba(96, 165, 250, 0.5); }
+
+/* ABOUT HERO: full background photo, text on the darker left side */
+.about-hero {
+  display: flex; align-items: center; isolation: isolate; overflow: hidden;
+  min-height: clamp(520px, 64vh, 660px); margin-top: 26px; padding: 60px 52px;
+  border-radius: 28px; border: 1px solid var(--line-strong);
+  box-shadow: 0 0 60px rgba(37, 99, 235, 0.25), 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.about-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+.about-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(5, 11, 30, 0.94) 0%, rgba(5, 11, 30, 0.82) 34%, rgba(5, 11, 30, 0.25) 64%, rgba(5, 11, 30, 0) 82%);
+}
+.about-hero .page-hero-copy { max-width: 620px; }
+.about-hero .hero-lead { max-width: 560px; }
+/* The photo is dark in both themes, so the hero keeps its night colors in light mode too */
+[data-theme="light"] .about-hero {
+  --strong: #FFFFFF; --text: #EAF2FF; --muted: #9EB1D8; --baby: #BBD5FF; --bright: #60A5FA; --electric: #2563EB; --violet: #8B5CF6;
+  --line-strong: rgba(187, 213, 255, 0.24);
+  --grad: linear-gradient(95deg, #BBD5FF 0%, #60A5FA 32%, #2563EB 62%, #8B5CF6 100%);
+  color: var(--text);
+}
+@media (max-width: 1020px) {
+  .about-hero { min-height: 0; padding: 220px 24px 30px; margin-top: 14px; }
+  .about-bg { object-position: 78% 20%; }
+  .about-hero::before { background: linear-gradient(180deg, rgba(5, 11, 30, 0) 0%, rgba(5, 11, 30, 0.55) 26%, rgba(5, 11, 30, 0.93) 48%, rgba(5, 11, 30, 0.97) 100%); }
+}
+[data-theme="light"] .about-hero .kicker { color: #60A5FA; }
+[data-theme="light"] .about-hero .page-title { color: #FFFFFF; }
+[data-theme="light"] .about-hero .name-line { color: #BBD5FF; }
+[data-theme="light"] .about-hero .name-line i { color: #8B5CF6; }
+[data-theme="light"] .about-hero .hero-lead { color: #D6E2FA; }
+[data-theme="light"] .about-hero .pill-solid { background: #FFFFFF; color: #172554; border-color: #FFFFFF; }
+[data-theme="light"] .about-hero .pill-btn:not(.pill-solid) { color: #FFFFFF; border-color: rgba(187, 213, 255, 0.35); background: rgba(5, 11, 30, 0.35); }
+[data-theme="light"] .about-hero { box-shadow: 0 24px 60px rgba(23, 37, 84, 0.25); }
+/* Phones and tablets: photo as a banner on top, text below on a dark card */
+@media (max-width: 1020px) {
+  .about-hero { display: block; padding: 0; background: #070F28; }
+  .about-bg { position: relative; inset: auto; height: clamp(230px, 52vw, 380px); object-position: 76% 30%; }
+  .about-hero::before { display: none; }
+  .about-hero .page-hero-copy { padding: 24px 22px 28px; }
+}
