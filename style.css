@@ -960,3 +960,6 @@ a.contact-row:hover { border-color: var(--bright); }
 @media (prefers-reduced-motion: reduce) { .side-cta, .side-cta::after { animation: none; } }
 .side-cta { text-shadow: 0 1px 6px rgba(10, 18, 60, 0.45); }
 [data-theme="light"] .side-cta, [data-theme="light"] .side-cta:hover { background: var(--grad); color: #FFFFFF; border-color: transparent; }
+
+/* Bigger Let's Talk text in the sidebar */
+.side-cta { font-size: 16px; padding: 12px 18px; letter-spacing: .01em; }
