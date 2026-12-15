@@ -1054,3 +1054,20 @@ a.contact-row:hover { border-color: var(--bright); }
   .disc-chart { align-self: center; width: 150px; height: 150px; }
   .card .score-big { font-size: 50px; }
 }
+/* DISC ring, neon theme */
+.disc-chart { width: 150px; height: 150px; }
+.disc-track { fill: none; stroke: rgba(96, 165, 250, 0.10); stroke-width: 11; }
+.disc-inner { fill: rgba(96, 165, 250, 0.06); stroke: rgba(187, 213, 255, 0.14); stroke-width: 1; }
+.disc-slice { fill: none; stroke-width: 11; stroke-linecap: round; filter: drop-shadow(0 0 4px currentColor); transition: opacity .2s, stroke-width .2s; }
+.disc-chart:hover .disc-slice:hover { stroke-width: 13; }
+.disc-top { font: 600 7px "Inter", sans-serif; letter-spacing: .24em; fill: var(--muted); }
+.disc-mid { font: 700 14px "Sora", "Inter", sans-serif; }
+.disc-legend i { border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+[data-theme="light"] .disc-slice { filter: drop-shadow(0 0 2px currentColor); }
+[data-theme="light"] .disc-track { stroke: rgba(29, 78, 216, 0.08); }
+[data-theme="light"] .disc-inner { fill: rgba(234, 242, 255, 0.8); stroke: rgba(29, 78, 216, 0.12); }
+[data-theme="light"] .disc-legend i { box-shadow: 0 0 4px currentColor; }
+@media (max-width: 640px) { .disc-chart { width: 160px; height: 160px; } }
+.disc-ring .disc-slice { stroke: currentColor; stroke-width: 11; }
+.disc-chart:hover .disc-ring .disc-slice:hover { stroke-width: 13; }
+.disc-chart .disc-mid { fill: url(#disc-grad); }
