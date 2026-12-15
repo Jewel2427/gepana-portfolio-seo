@@ -1071,3 +1071,11 @@ a.contact-row:hover { border-color: var(--bright); }
 .disc-ring .disc-slice { stroke: currentColor; stroke-width: 11; }
 .disc-chart:hover .disc-ring .disc-slice:hover { stroke-width: 13; }
 .disc-chart .disc-mid { fill: url(#disc-grad); }
+/* DISC donut v3: thick flat ring + big centre value (reference style, site colours) */
+.disc-chart.flat { width: 156px; height: 156px; overflow: visible; }
+.disc-chart.flat .disc-slice { stroke: none; filter: none; transition: opacity .2s, transform .2s; transform-origin: 60px 60px; }
+.disc-chart.flat:hover .disc-slice:hover { transform: scale(1.04); }
+.disc-chart.flat .disc-val { font: 700 19px "Sora", "Inter", sans-serif; fill: var(--strong); letter-spacing: -.01em; }
+.disc-chart.flat .disc-lab { font: 500 8.5px "Inter", sans-serif; fill: var(--muted); }
+.disc-legend i { border-radius: 3px; box-shadow: none; }
+@media (max-width: 640px) { .disc-chart.flat { width: 170px; height: 170px; } }
