@@ -1079,3 +1079,36 @@ a.contact-row:hover { border-color: var(--bright); }
 .disc-chart.flat .disc-lab { font: 500 8.5px "Inter", sans-serif; fill: var(--muted); }
 .disc-legend i { border-radius: 3px; box-shadow: none; }
 @media (max-width: 640px) { .disc-chart.flat { width: 170px; height: 170px; } }
+
+/* ===== Resume page: REVA-style hero (tilted preview + title) ===== */
+.resume-hero { position: relative; overflow: hidden; margin-top: 28px; padding: 44px; }
+.resume-hero .hero-glow { left: 10%; top: 10%; }
+.rv-grid { position: relative; display: grid; grid-template-columns: 280px 1fr; gap: 52px; align-items: center; }
+.resume-preview {
+  display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 6px rgba(96, 165, 250, 0.08), 0 0 50px rgba(37, 99, 235, 0.38);
+  transform: rotate(-3deg); transition: transform .3s;
+}
+.resume-preview:hover { transform: rotate(0) translateY(-4px); }
+.resume-preview img { display: block; width: 100%; height: auto; }
+.resume-title { margin-top: 10px; font-size: clamp(34px, 4.4vw, 58px); font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: 1.02; color: var(--strong); }
+.resume-copy .panel-intro { margin-top: 18px; max-width: 520px; }
+.resume-copy .hero-actions { margin-top: 26px; }
+/* details below: Experience on the right, the rest stacked on the left */
+.rs-layout.no-preview { display: block; }
+.rs-layout.no-preview .rs-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; margin-top: 22px; }
+.rs-layout.no-preview .rs-col .panel { margin-top: 0; }
+.rs-layout.no-preview .rs-exp { grid-column: 2; grid-row: 1 / span 4; }
+@media (max-width: 960px) {
+  .resume-hero { padding: 30px 24px; }
+  .rv-grid { grid-template-columns: 1fr; gap: 30px; }
+  .resume-preview { max-width: 240px; margin: 0 auto; }
+  .resume-copy { text-align: center; }
+  .resume-copy .panel-intro { margin-left: auto; margin-right: auto; }
+  .resume-copy .hero-actions { justify-content: center; }
+  .rs-layout.no-preview .rs-col { grid-template-columns: 1fr; }
+  .rs-layout.no-preview .rs-exp { grid-column: auto; grid-row: auto; }
+}
+.rv-grid { grid-template-columns: 230px 1fr; gap: 44px; }
+.resume-title { font-size: clamp(28px, 3vw, 42px); }
+@media (max-width: 960px) { .rv-grid { grid-template-columns: 1fr; } .resume-title { font-size: clamp(28px, 7vw, 40px); } }
